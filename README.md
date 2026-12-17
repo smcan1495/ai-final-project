@@ -14,8 +14,8 @@
 Python 3.8 이상이면 됩니다. 추가로 설치할 라이브러리는 없습니다 (테스트에만 `pytest` 가 필요합니다).
 
 ```bash
-git clone <이 저장소 주소>
-cd <저장소 폴더>
+git clone https://github.com/smcan1495/ai-final-project.git
+cd ai-final-project
 python main.py          # 맥 · 리눅스는 python3 main.py
 ```
 
