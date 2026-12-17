@@ -39,8 +39,9 @@ def 정제(행들, 설정):
             버림["수치가 비어 있음"] += 1
             continue
 
+        # 명세 ②: "35,366" 처럼 천 단위 쉼표가 들어간 금액은 쉼표를 빼고 읽는다
         try:
-            값 = int(원값)
+            값 = int(원값.strip().replace(",", ""))
         except ValueError:
             버림["숫자가 아님"] += 1
             continue
