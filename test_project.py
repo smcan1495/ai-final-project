@@ -9,7 +9,7 @@ import os
 import pytest
 
 import config
-from main import 읽기, 정제
+from main import 읽기, 정제, 월별_합계
 
 설정 = config.DOMAINS["가계부"]
 여기 = os.path.dirname(os.path.abspath(__file__))
@@ -78,3 +78,16 @@ def test_실제_데이터_숫자가_맞다():
 def test_파일이_없으면_멈춘다():
     with pytest.raises(FileNotFoundError):
         읽기(os.path.join(여기, "data", "없는파일.csv"))
+
+
+# 8. feat — 월별 합계: 달마다 묶이고, 세 달 합이 전체 합계와 같아야 한다
+def test_월별_합계():
+    남김 = [("2026-03-02", "식비", 1000), ("2026-03-31", "교통", 500),
+            ("2026-04-01", "식비", 2000)]
+    assert 월별_합계(남김) == {"2026-03": 1500, "2026-04": 2000}
+
+    행들 = 읽기(os.path.join(여기, 설정["파일"]))
+    실제, _ = 정제(행들, 설정)
+    월합계 = 월별_합계(실제)
+    assert sorted(월합계) == ["2026-03", "2026-04", "2026-05"]
+    assert sum(월합계.values()) == 3086483
