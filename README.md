@@ -43,6 +43,7 @@ python main.py          # 맥 · 리눅스는 python3 main.py
 6. 데이터 파일이 없으면 0행으로 넘어가지 않고 `FileNotFoundError` 로 멈춘다.
 
 이 규칙으로 돌린 결과: 분석 100행, 전체 합계 3,086,483 원, 전체 평균 30,864.8 원, 1등 항목은 교통 750,180 원.
+자세한 진단 과정은 `진단표.md` 에 있습니다.
 고치기 전 · 후 출력은 `before.txt` · `after.txt` 에 있습니다.
 
 ## When — 지금 어떤 상태인가
@@ -53,7 +54,7 @@ python main.py          # 맥 · 리눅스는 python3 main.py
 ## Who — 누가 만들었나
 
 - 학번 · 이름: 2026101060 송준영
-- AI 를 어디에 썼는지: 자세한 것은 `prompts.md`
+- AI 를 어디에 썼는지: 코드 · 테스트 · 문서 작성 전반 (Claude Code). 자세한 것은 `prompts.md`
 
 ## 테스트
 
